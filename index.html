@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>AI探險隊——解鎖火燒島的祕密</title>
+<style>
+:root{color-scheme:light;--ink:#15383e;--deep:#10494b;--sea:#076b66;--sand:#f7faf9;--soft:#e5f4ed;--line:#bed8d2;--white:#fff;--gold:#ffd77a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--sand);color:var(--ink);font:1.125rem/1.65 system-ui,"Noto Sans TC",sans-serif}a{color:var(--sea)}button,input,select,textarea{font:inherit}button,.button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.5rem .95rem;border:1px solid var(--sea);border-radius:.7rem;background:var(--sea);color:#fff;text-decoration:none;cursor:pointer;font-weight:700}button.secondary{background:#fff;color:var(--deep)}button:disabled{opacity:.65;cursor:wait}:focus-visible{outline:3px solid #ac5100;outline-offset:4px}h1,h2,h3,p{margin:0 0 .64rem}h2{font-size:clamp(1.55rem,3vw,2rem);line-height:1.35}.wrap{width:min(1050px,calc(100% - 2rem));margin:auto}.hero{background:radial-gradient(ellipse at 92% 24%,#168882 0%,transparent 54%),linear-gradient(140deg,#0f353c,#105651);color:var(--white);padding:3.2rem 0 2.6rem}.hero p{max-width:42ch}.hero .kicker{color:var(--gold);font-weight:800;letter-spacing:.18em}.hero h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.25}.steps{display:flex;flex-wrap:wrap;gap:.35rem 1.05rem;padding:1rem 0}.steps a{font-weight:700;padding:.3rem .15rem}.panel{margin:1.3rem 0 2rem;padding:clamp(1rem,3vw,1.85rem);border:1px solid var(--line);border-radius:1rem;background:#fff;scroll-margin-top:1rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:.9rem}.mission,.prompt,.tile{border:1px solid var(--line);border-radius:.85rem;padding:1rem;background:#f6faf8}.mission h3{font-size:1.2rem}.mission.selected{border:2px solid var(--sea);background:var(--soft)}.prompt{display:flex;align-items:flex-start;justify-content:space-between;gap:.8rem}.prompt p{margin:0}.prompt button{flex:none}.prompts{display:grid;gap:.65rem;margin:1rem 0}.toolbar,.filters,.actions{display:flex;flex-wrap:wrap;gap:.8rem;align-items:end;margin:1rem 0}.filters label{flex:1 1 160px}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:.85rem}label{display:grid;gap:.28rem;font-weight:750;margin-bottom:.75rem}label span{font-weight:400;color:#36565a}select,input,textarea{width:100%;border:1px solid #759a94;border-radius:.6rem;background:#fff;color:var(--ink);padding:.55rem;min-height:48px}textarea{resize:vertical;min-height:95px}.hint,.meta{font-size:1rem;color:#36565a}.status:empty{display:none}.status{padding:.75rem;background:var(--soft);border-radius:.6rem;white-space:pre-line}[hidden]{display:none!important}.tile details summary{cursor:pointer;font-weight:800;padding:.6rem 0;min-height:48px;color:var(--deep)}.tile h3{overflow-wrap:anywhere}.tile p,.tile li{white-space:pre-wrap;overflow-wrap:anywhere}.tile figure{margin:.5rem 0}.tag{font-weight:750;color:#715002;background:#ffedaf;border-radius:.45rem;padding:.12rem .45rem}.results{padding-left:1.4rem;overflow-wrap:anywhere}.results li{margin-bottom:.7rem}.copy-help{margin:0 0 .7rem}.copy-help textarea{margin-top:.5rem}.field-notice{margin:.6rem 0}footer{padding:0 0 1.7rem}.empty{padding:.65rem 0}@media(max-width:480px){.prompt{flex-direction:column}.prompt button{width:100%}.hero{padding:2.2rem 0}.actions button{width:100%}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap"><p class="kicker">樹寶書屋 · 三年級閱讀探究</p><h1>AI探險隊<br>解鎖火燒島的祕密</h1><p>從《拜訪火燒島》出發。選一個想研究的祕密，問一問、找證據，再用自己的話做成一張翻翻卡。</p></div></header>
+<div class="wrap">
+<nav class="steps" aria-label="探究平台導覽"><a href="#missions">探險任務</a><a href="#ask">提問魔法</a><a href="#workshop">知識工坊</a><a href="#museum">知識博物館</a><a href="#mystery">未解之謎</a></nav>
+<main>
+<section id="missions" class="panel"><h2>探險任務區</h2><p>挑一個主題，從你最想知道的線索開始。</p><div id="mission-list" class="grid"></div></section>
+<section id="ask" class="panel"><h2>提問魔法區</h2><p>先複製一個問題，再到 PlayGo 貼上。看完回答，選一個句型繼續追問。</p><div id="prompts" class="prompts"></div><p id="copy-status" class="status" role="status"></p><label id="copy-help" class="copy-help" hidden>請長按選取下面的文字，再選「複製」。<textarea id="copy-manual" readonly></textarea></label><a class="button" href="https://www.junyiacademy.org/playgo" rel="noopener noreferrer" target="_blank">開啟均一 PlayGo</a><p class="hint field-notice">只貼研究問題。查證時，回課文、圖書或老師提供的資料找證據。</p></section>
+<section id="workshop" class="panel"><h2>知識工坊</h2><p>完成 KWLQ，翻一翻看看作品。準備好後，送給老師審核。</p>
+<form id="work-form">
+<div class="row"><label>班級<select name="classId" required></select></label><label>座號<select name="seat" required></select></label><label>探究主題<select name="topic" required></select></label></div>
+<label>翻翻卡標題<input name="title" required maxlength="40" placeholder="例如：綠島的岩石從哪裡來？"></label>
+<div class="row"><label>K 我已經知道<span>讀完課文，我已經知道……</span><textarea name="k" required maxlength="240"></textarea></label><label>W 我想知道<span>我最想弄懂的是……</span><textarea name="w" required maxlength="240"></textarea></label></div>
+<label>L 我學到了<span>我查到……，所以我知道……。用自己的話寫出一個重點。</span><textarea name="l" required maxlength="500"></textarea></label>
+<label>Q 我還想問<span>知道這件事後，我又想到什麼新問題？</span><textarea name="q" required maxlength="240"></textarea></label>
+<label>查證來源<span>寫下書名和頁數、網頁標題或老師提供的資料名稱。</span><input name="source" required maxlength="200"></label>
+<p class="hint">請使用班級和座號，作品內容也請避開姓名、電話或其他個人資料。</p>
+<div class="actions"><button id="preview" type="button" class="secondary">預覽翻翻卡</button><button id="submit" type="submit">送給老師審核</button></div>
+<p id="submit-status" class="status" role="status"></p>
+<div id="preview-card"></div>
+</form></section>
+<section id="museum" class="panel"><h2>知識博物館</h2><p>翻開老師核准的作品，看看其他探險隊員發現了什麼。</p><div class="filters"><label>依班級瀏覽<select id="filter-class"></select></label><label>依主題瀏覽<select id="filter-topic"></select></label><button id="refresh" class="secondary" type="button">更新作品</button></div><p id="gallery-status" class="status" role="status"></p><div id="works" class="grid"></div></section>
+<section id="mystery" class="panel"><h2>未解之謎</h2><p>老師核准的新問題會出現在這裡。選一題，繼續找答案。</p><ul id="questions" class="results"></ul></section>
+</main>
+<footer class="hint">永安國小 · 樹寶書屋</footer>
+</div>
+<script>
+'use strict';
+const API = '';
+const missions = [
+  {topic:'地理與地質',description:'從島的形狀、岩石或火山留下的線索開始。',question:'綠島是怎麼形成的？我們可以從哪些岩石或地形找到線索？'},
+  {topic:'海洋生態與觀光',description:'從珊瑚礁、海洋生物或旅遊活動開始。',question:'綠島的珊瑚礁為什麼重要？到海邊玩的遊客可以怎樣保護它？'},
+  {topic:'特色資源',description:'從朝日溫泉或其他綠島特有的資源開始。',question:'綠島的朝日溫泉有什麼特色？它的水為什麼會熱？'}
+];
+const followups = [
+  ['請它重說','你剛剛說的「＿＿」是什麼意思？請用國小三年級聽得懂的話說一次。'],
+  ['追問原因','為什麼會發生＿＿？可以用「因為……所以……」來說明嗎？'],
+  ['找一個例子','你能舉一個綠島的例子，幫我了解＿＿嗎？'],
+  ['找相同和不同','＿＿和＿＿有什麼相同和不同的地方？請各說一點。'],
+  ['找證據','關於＿＿，我可以查哪一個官方網站或哪一本書？請提供資料名稱，讓我自己去確認。'],
+  ['想下一題','如果我已經知道＿＿，我還可以問什麼新問題？請給我兩個方向，讓我自己選。']
+];
+const classes = Array.from({length:10},(_,index)=>String(301+index));
+const seats = Array.from({length:25},(_,index)=>String(index+1).padStart(2,'0'));
+const topics = missions.map(mission=>mission.topic);
+const byId = id=>document.getElementById(id);
+const form = byId('work-form');
+let works = [];
+let galleryLoaded = false;
+let pending = {body:'',receipt:''};
+
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+function options(select, values, placeholder, label) {
+  select.add(new Option(placeholder,''));
+  for (const value of values) select.add(new Option(label(value),value));
+}
+options(form.elements.classId,classes,'請選班級',id=>id+' 班');
+options(form.elements.seat,seats,'請選座號',id=>id+' 號');
+options(form.elements.topic,topics,'請選主題',name=>name);
+options(byId('filter-class'),classes,'全部班級',id=>id+' 班');
+options(byId('filter-topic'),topics,'全部主題',name=>name);
+
+function renderMissions() {
+  byId('mission-list').replaceChildren(...missions.map(({topic,description})=>{
+    const active = form.elements.topic.value === topic;
+    const tile = element('article','',active?'mission selected':'mission');
+    const pick = element('button',active?'已選這個主題':'選這個主題','secondary');
+    pick.type='button';
+    pick.setAttribute('aria-label','選擇'+topic);
+    pick.setAttribute('aria-pressed',String(active));
+    pick.addEventListener('click',()=>{
+      form.elements.topic.value=topic;
+      refreshTopic();
+      document.querySelector('#ask h2').setAttribute('tabindex','-1');
+      document.querySelector('#ask h2').focus();
+    });
+    tile.append(element('h3',topic),element('p',description),pick);
+    return tile;
+  }));
+}
+async function copy(text) {
+  byId('copy-help').hidden=true;
+  try {
+    await navigator.clipboard.writeText(text);
+    byId('copy-status').textContent='已複製。到 PlayGo 貼上問題，再把「＿＿」換成你想問的內容。';
+  } catch {
+    byId('copy-status').textContent='';
+    byId('copy-help').hidden=false;
+    byId('copy-manual').value=text;
+    byId('copy-manual').focus();
+    byId('copy-manual').select();
+  }
+}
+function renderPrompts() {
+  const mission=missions.find(item=>item.topic===form.elements.topic.value);
+  const starters = mission ? [mission] : missions;
+  const first = starters.map(item=>[item.topic,'我是國小三年級學生，正在探究綠島。'+item.question+' 請用簡單的話回答，並說明我可以到哪裡查證。']);
+  byId('prompts').replaceChildren(...[...first,...followups].map(([name,text])=>{
+    const item=element('div','','prompt');
+    const description=element('p');
+    description.append(element('strong',name),element('br'),document.createTextNode(text));
+    const button=element('button','複製','secondary');
+    button.type='button';
+    button.setAttribute('aria-label','複製'+name+'提問');
+    button.addEventListener('click',()=>copy(text));
+    item.append(description,button);
+    return item;
+  }));
+}
+function refreshTopic(){renderMissions();renderPrompts();}
+form.elements.topic.addEventListener('change',refreshTopic);
+refreshTopic();
+
+function card(data, preview=false) {
+  const article=element('article','','tile');
+  const subtitle=element('p',[data.classId ? data.classId+' 班' : '',data.topic].filter(Boolean).join(' · '),'meta');
+  if(data.featured) subtitle.append(' ',element('span','教師精選','tag'));
+  const details=element('details');
+  details.append(element('summary','翻開看探究發現'));
+  const fields=preview?[['K 我已經知道',data.k],['W 我想知道',data.w]]:[];
+  fields.push(['L 我學到了',data.l],['Q 我還想問',data.q],['查證來源',data.source]);
+  for(const [label,value] of fields){
+    const entry=element('p');
+    entry.append(element('strong',label),element('br'),document.createTextNode(value||'尚未填寫'));
+    details.append(entry);
+  }
+  article.append(subtitle,element('h3',data.title||'我的翻翻卡'),details);
+  return article;
+}
+const readForm=()=>Object.fromEntries(Array.from(new FormData(form),([key,value])=>[key,value.trim()]));
+byId('preview').addEventListener('click',()=>{
+  const preview=card(readForm(),true);
+  byId('preview-card').replaceChildren(preview);
+  preview.querySelector('summary').focus();
+});
+form.addEventListener('submit',async event=>{
+  event.preventDefault();
+  const status=byId('submit-status');
+  const data=readForm();
+  if(Object.values(data).some(value=>!value)){
+    status.textContent='有一欄還沒填寫，請確認後再送出。';
+    return;
+  }
+  if(!API){
+    status.textContent='目前尚未開放繳交。';
+    return;
+  }
+  const body=JSON.stringify(data);
+  if(pending.body!==body) pending={body,receipt:crypto.randomUUID()};
+  byId('submit').disabled=true;
+  Array.from(form.elements).forEach(field=>field.disabled=true);
+  status.textContent='正在送出，請等一下。';
+  try {
+    const response=await fetch(API,{method:'POST',body:JSON.stringify({...data,receipt:pending.receipt}),signal:AbortSignal.timeout(35000)});
+    if(!response.ok) throw new Error();
+    const result=await response.json();
+    if(!result.ok){
+      status.textContent=result.message||'送出失敗，請重試。';
+      return;
+    }
+    if(result.receipt!==pending.receipt) throw new Error();
+    status.textContent='繳交成功！老師收到 '+data.classId+' 班 '+data.seat+' 號的作品。\n收件編號 '+result.receipt.slice(0,8);
+    form.reset();
+    byId('preview-card').replaceChildren();
+    pending={body:'',receipt:''};
+    refreshTopic();
+  } catch {
+    status.textContent='還沒收到繳交確認。請保留這個頁面，再按一次「送給老師審核」。';
+  } finally {
+    Array.from(form.elements).forEach(field=>field.disabled=false);
+  }
+});
+function renderGallery() {
+  const classId=byId('filter-class').value, topic=byId('filter-topic').value;
+  const filtered=works.filter(work=>(!classId||work.classId===classId)&&(!topic||work.topic===topic));
+  const sorted=filtered.slice().reverse().sort((a,b)=>Number(b.featured)-Number(a.featured));
+  byId('works').replaceChildren(...sorted.map(work=>card(work)));
+  if(galleryLoaded&&!sorted.length) byId('works').append(element('p','目前這個範圍還沒有核准作品。','empty'));
+  const questions=works.slice().reverse().filter(work=>work.q);
+  byId('questions').replaceChildren(...questions.map(work=>{
+    const item=element('li',work.q);
+    item.append(' ',element('span','（'+work.classId+' 班 · '+work.topic+'）','meta'));
+    return item;
+  }));
+  if(galleryLoaded&&!questions.length) byId('questions').append(element('li','目前還沒有核准的新問題。'));
+}
+async function refreshGallery(){
+  const status=byId('gallery-status');
+  if(!API){status.textContent='目前尚未開放作品展示。';return;}
+  byId('refresh').disabled=true;
+  status.textContent='正在載入作品。';
+  try{
+    const url=new URL(API);
+    url.searchParams.set('t',String(Date.now()));
+    const response=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(20000)});
+    if(!response.ok) throw new Error();
+    const result=await response.json();
+    if(!result.ok||!Array.isArray(result.works)) throw new Error();
+    works=result.works;
+    galleryLoaded=true;
+    renderGallery();
+    status.textContent='';
+  }catch{
+    works=[];
+    galleryLoaded=false;
+    renderGallery();
+    status.textContent='暫時無法載入作品。請稍後按「更新作品」。';
+  }finally{
+    byId('refresh').disabled=false;
+  }
+}
+byId('filter-class').addEventListener('change',renderGallery);
+byId('filter-topic').addEventListener('change',renderGallery);
+byId('refresh').addEventListener('click',refreshGallery);
+refreshGallery();
+</script>
+</body>
+</html>
